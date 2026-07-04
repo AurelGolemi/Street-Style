@@ -4,7 +4,7 @@ import { NextResponse, type NextRequest } from "next/server";
 
 export async function POST(request: NextRequest) {
   try {
-    console.log("\n🔐 ========== SUPABASE LOGIN START ========== 🔐");
+    console.log("\n🔐 SUPABASE LOGIN START 🔐");
 
     const body = await request.json();
     const { email, password } = body;
@@ -17,7 +17,7 @@ export async function POST(request: NextRequest) {
     // Validate required fields
     if (!email || !password) {
       console.log("❌ VALIDATION FAILED: Email and password are required");
-      console.log("🔐 ========== SUPABASE LOGIN END (ERROR) ========== 🔐\n");
+      console.log("🔐 SUPABASE LOGIN END (ERROR) 🔐\n");
       return NextResponse.json(
         { error: "Email and password are required" },
         { status: 400 },
@@ -35,7 +35,7 @@ export async function POST(request: NextRequest) {
 
     if (authError) {
       console.error("❌ SUPABASE AUTH ERROR:", authError.message);
-      console.log("🔐 ========== SUPABASE LOGIN END (ERROR) ========== 🔐\n");
+      console.log("🔐 SUPABASE LOGIN END (ERROR) 🔐\n");
       return NextResponse.json(
         { error: authError.message || "Invalid credentials" },
         { status: 401 },
@@ -44,7 +44,7 @@ export async function POST(request: NextRequest) {
 
     if (!authData.user) {
       console.log("❌ USER NOT FOUND IN AUTH DATA");
-      console.log("🔐 ========== SUPABASE LOGIN END (ERROR) ========== 🔐\n");
+      console.log("🔐 SUPABASE LOGIN END (ERROR) 🔐\n");
       return NextResponse.json(
         { error: "Invalid credentials" },
         { status: 401 },
@@ -84,7 +84,7 @@ export async function POST(request: NextRequest) {
     console.log(
       "[LOGIN] Auth state listener should trigger SIGNED_IN event in client",
     );
-    console.log("🔐 ========== SUPABASE LOGIN END (SUCCESS) ========== 🔐\n");
+    console.log("🔐 SUPABASE LOGIN END (SUCCESS) 🔐\n");
 
     // Session/cookies are handled by @supabase/ssr via middleware.
     return NextResponse.json(

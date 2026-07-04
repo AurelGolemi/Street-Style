@@ -157,7 +157,7 @@ export default function CartSidebar({ isOpen, onClose }: CartSidebarProps) {
                       className="flex gap-4 p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition"
                     >
                       {/* Product Image */}
-                      <div className="relative w-24 h-24 flex-shrink-0 bg-white rounded-lg overflow-hidden border border-gray-200">
+                      <div className="relative w-24 h-24 shrink-0 bg-white rounded-lg overflow-hidden border border-gray-200">
                         {item.image && (
                           <Image
                             src={item.image}
@@ -250,7 +250,7 @@ export default function CartSidebar({ isOpen, onClose }: CartSidebarProps) {
                       </div>
 
                       {/* Price */}
-                      <div className="text-right flex-shrink-0">
+                      <div className="text-right shrink-0">
                         <p className="text-lg font-bold text-gray-900">
                           €{(item.price * item.quantity).toFixed(2)}
                         </p>

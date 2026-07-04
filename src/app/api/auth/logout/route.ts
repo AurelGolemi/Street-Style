@@ -4,7 +4,7 @@ import { NextResponse } from "next/server";
 
 export async function POST() {
   try {
-    console.log("\n🔐 ========== SUPABASE LOGOUT START ========== 🔐");
+    console.log("\n🔐 SUPABASE LOGOUT START 🔐");
 
     const supabase = await createServerSupabaseClient();
 
@@ -14,7 +14,7 @@ export async function POST() {
 
     if (error) {
       console.error("❌ SUPABASE LOGOUT ERROR:", error.message);
-      console.log("🔐 ========== SUPABASE LOGOUT END (ERROR) ========== 🔐\n");
+      console.log("🔐 SUPABASE LOGOUT END (ERROR) 🔐\n");
       return NextResponse.json(
         { error: error.message || "Logout failed" },
         { status: 400 },
@@ -27,7 +27,7 @@ export async function POST() {
     revalidatePath("/", "layout");
 
     console.log("✅ SUPABASE LOGOUT SUCCESS");
-    console.log("🔐 ========== SUPABASE LOGOUT END (SUCCESS) ========== 🔐\n");
+    console.log("🔐 SUPABASE LOGOUT END (SUCCESS) 🔐\n");
 
     return NextResponse.json({
       success: true,

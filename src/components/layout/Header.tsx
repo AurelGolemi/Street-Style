@@ -157,6 +157,7 @@ export default function Header({ onCartClick }: HeaderProps = {}) {
                 className="relative p-2 hover:bg-gray-100 rounded-lg transition-colors"
                 aria-label={`Shopping cart with ${getTotalItems()} items`}
                 type="button"
+                suppressHydrationWarning
               >
                 <ShoppingCart className="w-5 h-5 text-gray-900" />
                 {getTotalItems() > 0 && (
